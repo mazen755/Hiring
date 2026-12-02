@@ -1,0 +1,43 @@
+<section class="page narrow">
+  <a routerLink="/employee/jobs" class="back-link">← Back to jobs</a>
+
+  @if (loading()) {
+    <p class="loading-text">Loading job…</p>
+  } @else if (errorMessage()) {
+    <p class="alert alert-error">{{ errorMessage() }}</p>
+  } @else if (job(); as jobDetails) {
+    <article class="card job-card">
+      <header class="job-header">
+        <h1>{{ jobDetails.title }}</h1>
+        <p class="job-tags">
+          <span class="tag tag-primary">{{ employmentTypeLabel(jobDetails.employmentType) }}</span>
+          @if (jobDetails.location) {
+            <span class="tag">{{ jobDetails.location }}</span>
+          }
+          <span class="tag">Posted {{ jobDetails.createdAt | date: 'mediumDate' }}</span>
+        </p>
+      </header>
+
+      <section class="job-section">
+        <h2 class="section-title">Description</h2>
+        <p class="job-body">{{ jobDetails.description }}</p>
+      </section>
+
+      @if (jobDetails.requirements) {
+        <section class="job-section">
+          <h2 class="section-title">Requirements</h2>
+          <p class="job-body">{{ jobDetails.requirements }}</p>
+        </section>
+      }
+
+      <footer class="job-footer">
+        <a
+          [routerLink]="['/employee/applications/apply', jobDetails.processId]"
+          class="btn btn-primary"
+        >
+          Apply for this job
+        </a>
+      </footer>
+    </article>
+  }
+</section>

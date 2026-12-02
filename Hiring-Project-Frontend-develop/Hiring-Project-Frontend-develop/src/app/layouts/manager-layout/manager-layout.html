@@ -1,0 +1,15 @@
+<header class="topbar">
+  <strong>Hiring Management · Manager</strong>
+  <nav>
+    <a routerLink="/manager/dashboard" routerLinkActive="active">Dashboard</a>
+    <a routerLink="/manager/jobs" routerLinkActive="active">Jobs</a>
+    <a routerLink="/manager/applications" routerLinkActive="active">Applications</a>
+    <a routerLink="/manager/interviews" routerLinkActive="active">Interviews</a>
+    <a routerLink="/manager/offers" routerLinkActive="active">Offers</a>
+  </nav>
+  <button type="button" (click)="logout()">Logout</button>
+</header>
+
+<main class="content">
+  <router-outlet />
+</main>

@@ -1,0 +1,230 @@
+<section class="page">
+  <a routerLink="/employee/applications" class="back-link">← Back to my applications</a>
+
+  @if (loading()) {
+    <p class="loading-text">Loading application…</p>
+  } @else if (errorMessage()) {
+    <p class="alert alert-error">{{ errorMessage() }}</p>
+  } @else if (application(); as app) {
+    <header class="card tracking-header">
+      <div class="tracking-header-top">
+        <div>
+          <h1>{{ app.jobTitle }}</h1>
+          <p class="item-meta">
+            Applied {{ app.createdAt | date: 'medium' }} · Last update
+            {{ app.updatedAt | date: 'medium' }}
+          </p>
+        </div>
+        <span [class]="stageBadgeClass(app.currentStage)">{{ app.currentStage }}</span>
+      </div>
+
+      @if (actionMessage()) {
+        <p class="alert alert-success tracking-alert">{{ actionMessage() }}</p>
+      }
+      @if (actionError()) {
+        <p class="alert alert-error tracking-alert">{{ actionError() }}</p>
+      }
+    </header>
+
+    <div class="tracking-grid">
+      <div class="stack">
+        <section class="card">
+          <h2 class="card-title">Job summary</h2>
+          <p class="summary-meta">
+            @if (app.location) {
+              {{ app.location }} ·
+            }
+            {{ app.employmentType }}
+          </p>
+          <p class="job-description">{{ app.jobDescription }}</p>
+          @if (app.skills) {
+            <p class="detail-line"><strong>Skills:</strong> {{ app.skills }}</p>
+          }
+          @if (app.referral) {
+            <p class="detail-line"><strong>Referral:</strong> {{ app.referral }}</p>
+          }
+          @if (app.socialLinks && (app.socialLinks['linkedin'] || app.socialLinks['github'])) {
+            <p class="detail-line">
+              @if (app.socialLinks['linkedin']) {
+                <a [href]="app.socialLinks['linkedin']" target="_blank" rel="noopener">LinkedIn</a>
+              }
+              @if (app.socialLinks['github']) {
+                <a
+                  class="social-link"
+                  [href]="app.socialLinks['github']"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  GitHub
+                </a>
+              }
+            </p>
+          }
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">CV</h2>
+          @if (app.cvDownloadUrl) {
+            <div class="cv-row">
+              <span class="success-text">Your CV is attached to this application.</span>
+              <button type="button" class="btn btn-outline btn-sm" (click)="downloadCv()">
+                Download CV
+              </button>
+            </div>
+          } @else {
+            <p class="form-hint cv-hint">Upload a PDF, DOC, or DOCX file (max 5 MB).</p>
+            <div class="cv-upload">
+              <input
+                class="form-input"
+                type="file"
+                accept=".pdf,.doc,.docx"
+                (change)="onCvSelected($event)"
+              />
+              <button
+                type="button"
+                class="btn btn-primary"
+                [disabled]="!selectedCv() || uploading()"
+                (click)="uploadCv()"
+              >
+                {{ uploading() ? 'Uploading…' : 'Upload CV' }}
+              </button>
+            </div>
+          }
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">Assessments</h2>
+          @if (app.assessments.length === 0) {
+            <p class="empty-note">No assessment has been assigned yet.</p>
+          } @else {
+            <ul class="sub-list">
+              @for (assessment of app.assessments; track assessment.id) {
+                <li class="sub-card">
+                  <div class="sub-card-head">
+                    <h3>{{ assessment.typeName }}</h3>
+                    <span class="badge badge-neutral">{{ assessment.status ?? '—' }}</span>
+                  </div>
+                  @if (assessment.instructions) {
+                    <p class="sub-text">{{ assessment.instructions }}</p>
+                  }
+                  @if (assessment.scheduledAt) {
+                    <p class="sub-meta">
+                      Available from {{ assessment.scheduledAt | date: 'medium' }}
+                    </p>
+                  }
+
+                  @if (assessment.completedAt) {
+                    <p class="item-line success-text">
+                      Submitted {{ assessment.completedAt | date: 'medium' }}
+                      @if (assessment.outcome) {
+                        · Outcome: {{ assessment.outcome }}
+                      }
+                    </p>
+                    @if (assessment.submission) {
+                      <p class="submission-box">{{ assessment.submission }}</p>
+                    }
+                  } @else {
+                    <textarea
+                      class="form-input assessment-input"
+                      rows="3"
+                      [value]="draftFor(assessment.id)"
+                      (input)="setDraft(assessment.id, $event)"
+                      placeholder="Write your submission here"
+                    ></textarea>
+                    <button
+                      type="button"
+                      class="btn btn-primary btn-sm inline-action"
+                      [disabled]="
+                        !draftFor(assessment.id).trim() || completingAssessmentId() === assessment.id
+                      "
+                      (click)="completeAssessment(assessment)"
+                    >
+                      {{
+                        completingAssessmentId() === assessment.id
+                          ? 'Submitting…'
+                          : 'Submit assessment'
+                      }}
+                    </button>
+                    <p class="form-hint inline-hint">
+                      Submission is allowed when the application stage is ASSESSMENT.
+                    </p>
+                  }
+                </li>
+              }
+            </ul>
+          }
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">Interviews</h2>
+          @if (app.interviews.length === 0) {
+            <p class="empty-note">No interview has been scheduled yet.</p>
+          } @else {
+            <ul class="sub-list">
+              @for (interview of app.interviews; track interview.id) {
+                <li class="sub-card">
+                  <div class="sub-card-head">
+                    <h3>
+                      {{
+                        interview.interviewerName
+                          ? 'Interview with ' + interview.interviewerName
+                          : 'Interview'
+                      }}
+                    </h3>
+                    <span class="badge badge-neutral">{{ interview.status }}</span>
+                  </div>
+                  @if (interview.scheduledAt) {
+                    <p class="item-line">
+                      Scheduled {{ interview.scheduledAt | date: 'medium' }}
+                    </p>
+                  }
+                  @if (interview.completedAt) {
+                    <p class="item-line success-text">
+                      Attended {{ interview.completedAt | date: 'medium' }}
+                      @if (interview.outcome) {
+                        · Outcome: {{ interview.outcome }}
+                      }
+                    </p>
+                  } @else if (isAttendable(interview.status)) {
+                    <button
+                      type="button"
+                      class="btn btn-primary btn-sm inline-action"
+                      [disabled]="attendingInterviewId() === interview.id"
+                      (click)="attendInterview(interview)"
+                    >
+                      {{ attendingInterviewId() === interview.id ? 'Saving…' : 'Mark as attended' }}
+                    </button>
+                  }
+                  @if (interview.feedback) {
+                    <p class="submission-box">{{ interview.feedback }}</p>
+                  }
+                </li>
+              }
+            </ul>
+          }
+        </section>
+      </div>
+
+      <aside class="card tracking-aside">
+        <h2 class="card-title">Stage history</h2>
+        @if (app.history.length === 0) {
+          <p class="empty-note">No stage changes recorded yet.</p>
+        } @else {
+          <ol class="timeline">
+            @for (entry of app.history; track entry.id) {
+              <li>
+                <p class="timeline-title">
+                  @if (entry.previousStage) {
+                    {{ entry.previousStage }} →
+                  }
+                  {{ entry.newStage }}
+                </p>
+                <p class="timeline-date">{{ entry.changedAt | date: 'medium' }}</p>
+              </li>
+            }
+          </ol>
+        }
+      </aside>
+    </div>
+  }
+</section>

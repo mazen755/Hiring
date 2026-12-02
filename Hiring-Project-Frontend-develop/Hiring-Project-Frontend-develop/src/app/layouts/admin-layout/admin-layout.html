@@ -1,0 +1,14 @@
+<header class="topbar">
+  <strong>Hiring Management · Admin</strong>
+  <nav>
+    <a routerLink="/admin/dashboard" routerLinkActive="active">Dashboard</a>
+    <a routerLink="/admin/users" routerLinkActive="active">Users</a>
+    <a routerLink="/admin/recruitment" routerLinkActive="active">Recruitment</a>
+    <a routerLink="/admin/audit-log" routerLinkActive="active">Audit log</a>
+  </nav>
+  <button type="button" (click)="logout()">Logout</button>
+</header>
+
+<main class="content">
+  <router-outlet />
+</main>

@@ -1,0 +1,81 @@
+<section class="page narrow">
+  <a [routerLink]="['/employee/jobs']" class="back-link">← Back to jobs</a>
+
+  @if (loading()) {
+    <p class="loading-text">Loading job…</p>
+  } @else if (errorMessage() && !job()) {
+    <p class="alert alert-error">{{ errorMessage() }}</p>
+  } @else if (job(); as jobDetails) {
+    <article class="card apply-card">
+      <h1>Apply: {{ jobDetails.title }}</h1>
+      <p class="item-meta">
+        {{ employmentTypeLabel(jobDetails.employmentType) }}
+        @if (jobDetails.location) {
+          · {{ jobDetails.location }}
+        }
+      </p>
+
+      @if (errorMessage()) {
+        <p class="alert alert-error apply-alert">
+          {{ errorMessage() }}
+          @if (alreadyApplied()) {
+            <a routerLink="/employee/applications">View my applications</a>
+          }
+        </p>
+      }
+
+      <form class="apply-form" [formGroup]="form" (ngSubmit)="submit()">
+        <label class="form-field">
+          <span class="form-label">Skills <span class="optional">(optional)</span></span>
+          <textarea
+            class="form-input"
+            formControlName="skills"
+            rows="3"
+            maxlength="5000"
+            placeholder="Briefly list the skills relevant to this job"
+          ></textarea>
+        </label>
+
+        <label class="form-field">
+          <span class="form-label">Referral <span class="optional">(optional)</span></span>
+          <input
+            class="form-input"
+            type="text"
+            formControlName="referral"
+            maxlength="2000"
+            placeholder="Who referred you?"
+          />
+        </label>
+
+        <div class="form-grid">
+          <label class="form-field">
+            <span class="form-label">LinkedIn <span class="optional">(optional)</span></span>
+            <input
+              class="form-input"
+              type="url"
+              formControlName="linkedin"
+              placeholder="https://linkedin.com/in/..."
+            />
+          </label>
+          <label class="form-field">
+            <span class="form-label">GitHub <span class="optional">(optional)</span></span>
+            <input
+              class="form-input"
+              type="url"
+              formControlName="github"
+              placeholder="https://github.com/..."
+            />
+          </label>
+        </div>
+
+        <p class="form-hint">
+          You can attach your CV after submitting, from the application tracking page.
+        </p>
+
+        <button type="submit" class="btn btn-primary" [disabled]="submitting()">
+          {{ submitting() ? 'Submitting…' : 'Submit application' }}
+        </button>
+      </form>
+    </article>
+  }
+</section>

@@ -1,0 +1,22 @@
+.apply-card {
+  padding: 1.75rem;
+}
+
+.apply-alert {
+  margin-top: 1.25rem;
+}
+
+.apply-alert a {
+  margin-left: 0.25rem;
+}
+
+.apply-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.apply-form .btn {
+  align-self: flex-start;
+}

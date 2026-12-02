@@ -1,0 +1,33 @@
+.job-card {
+  padding: 1.75rem;
+}
+
+.job-header {
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.job-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.job-section {
+  margin-top: 1.4rem;
+}
+
+.job-body {
+  margin-top: 0.5rem;
+  white-space: pre-line;
+  color: var(--text-soft);
+  font-size: 0.925rem;
+  line-height: 1.75;
+}
+
+.job-footer {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}

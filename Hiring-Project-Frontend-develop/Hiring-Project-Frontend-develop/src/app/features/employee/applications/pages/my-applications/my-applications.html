@@ -1,0 +1,55 @@
+<section class="page">
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">My applications</h1>
+      <p class="page-subtitle">Track the current stage of every job you applied for.</p>
+    </div>
+    <a routerLink="/employee/jobs" class="btn btn-primary">Browse jobs</a>
+  </header>
+
+  @if (errorMessage()) {
+    <p class="alert alert-error">{{ errorMessage() }}</p>
+  }
+
+  @if (loading()) {
+    <p class="loading-text">Loading applications…</p>
+  } @else if (applications().length === 0) {
+    <p class="empty-state">
+      You have not applied for any job yet.
+      <a routerLink="/employee/jobs">Browse open jobs</a>
+    </p>
+  } @else {
+    <ul class="item-list">
+      @for (application of applications(); track application.id) {
+        <li class="card item-card">
+          <div class="item-top">
+            <div>
+              <h2 class="item-title">{{ application.jobTitle }}</h2>
+              <p class="item-meta">Applied {{ application.createdAt | date: 'medium' }}</p>
+            </div>
+            <span [class]="stageBadgeClass(application.currentStage)">
+              {{ application.currentStage }}
+            </span>
+          </div>
+
+          <div class="application-footer">
+            <span class="item-line">
+              CV:
+              @if (application.cvUploaded) {
+                <span class="success-text">Uploaded</span>
+              } @else {
+                <span class="warning-text">Not uploaded</span>
+              }
+            </span>
+            <a
+              [routerLink]="['/employee/applications', application.id]"
+              class="btn btn-outline btn-sm"
+            >
+              Open application
+            </a>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</section>

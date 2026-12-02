@@ -1,0 +1,35 @@
+.recent-list {
+  list-style: none;
+  margin-top: 1rem;
+}
+
+.recent-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.recent-item:first-child {
+  border-top: 0;
+  padding-top: 0.25rem;
+}
+
+.recent-title {
+  font-weight: 550;
+}
+
+.recent-meta {
+  margin-top: 0.1rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.recent-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}

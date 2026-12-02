@@ -1,0 +1,53 @@
+<section class="page">
+  <header>
+    <h1 class="page-title">My assessments</h1>
+    <p class="page-subtitle">
+      Assessments assigned across all your applications. Open an application to submit one.
+    </p>
+  </header>
+
+  @if (errorMessage()) {
+    <p class="alert alert-error">{{ errorMessage() }}</p>
+  }
+
+  @if (loading()) {
+    <p class="loading-text">Loading assessments…</p>
+  } @else if (items().length === 0) {
+    <p class="empty-state">No assessments assigned to your applications yet.</p>
+  } @else {
+    <ul class="item-list">
+      @for (item of items(); track item.applicationId + '-' + item.assessment.id) {
+        <li class="card item-card">
+          <div class="item-top">
+            <div>
+              <h2 class="item-title">{{ item.assessment.typeName }}</h2>
+              <p class="item-meta">{{ item.jobTitle }}</p>
+            </div>
+            <span class="badge badge-neutral">{{ item.assessment.status ?? '—' }}</span>
+          </div>
+
+          @if (item.assessment.scheduledAt) {
+            <p class="item-line">
+              Scheduled {{ item.assessment.scheduledAt | date: 'medium' }}
+            </p>
+          }
+          @if (item.assessment.completedAt) {
+            <p class="item-line success-text">
+              Submitted {{ item.assessment.completedAt | date: 'medium' }}
+              @if (item.assessment.outcome) {
+                · Outcome: {{ item.assessment.outcome }}
+              }
+            </p>
+          }
+
+          <a
+            [routerLink]="['/employee/applications', item.applicationId]"
+            class="item-link"
+          >
+            Open application
+          </a>
+        </li>
+      }
+    </ul>
+  }
+</section>

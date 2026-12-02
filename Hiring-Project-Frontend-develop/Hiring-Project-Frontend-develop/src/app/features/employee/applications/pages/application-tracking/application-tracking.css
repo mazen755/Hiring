@@ -1,0 +1,165 @@
+.tracking-header {
+  border-top: 3px solid var(--primary);
+}
+
+.tracking-header-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.tracking-alert {
+  margin-top: 1rem;
+}
+
+.tracking-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.5rem;
+}
+
+.tracking-aside {
+  position: sticky;
+  top: 5.5rem;
+}
+
+.summary-meta {
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.job-description {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 0.75rem;
+  white-space: pre-line;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.detail-line {
+  margin-top: 0.5rem;
+  color: var(--text-soft);
+  font-size: 0.875rem;
+}
+
+.detail-line strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.social-link {
+  margin-left: 0.9rem;
+}
+
+.cv-hint {
+  margin-top: 0.6rem;
+}
+
+.cv-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+}
+
+.cv-upload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.cv-upload .form-input {
+  flex: 1 1 260px;
+  width: auto;
+}
+
+.sub-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+  list-style: none;
+}
+
+.sub-text {
+  margin-top: 0.6rem;
+  white-space: pre-line;
+  color: var(--text-soft);
+  font-size: 0.875rem;
+}
+
+.sub-meta {
+  margin-top: 0.4rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.submission-box {
+  margin-top: 0.65rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-soft);
+  white-space: pre-line;
+  color: var(--text-soft);
+  font-size: 0.875rem;
+}
+
+.assessment-input {
+  margin-top: 0.75rem;
+}
+
+.inline-action {
+  margin-top: 0.65rem;
+}
+
+.inline-hint {
+  margin-top: 0.5rem;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+  list-style: none;
+}
+
+.timeline li {
+  padding-left: 0.8rem;
+  border-left: 2px solid var(--primary-border);
+}
+
+.timeline-title {
+  color: var(--text-soft);
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+
+.timeline-date {
+  margin-top: 0.1rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+@media (max-width: 900px) {
+  .tracking-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tracking-aside {
+    position: static;
+  }
+}

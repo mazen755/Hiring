@@ -1,0 +1,98 @@
+<section class="page">
+  <header>
+    <h1 class="page-title">Browse jobs</h1>
+    <p class="page-subtitle">Open positions you can apply for right now.</p>
+  </header>
+
+  <form class="card search-form" [formGroup]="filterForm" (ngSubmit)="search()">
+    <label class="form-field">
+      <span class="form-label">Keyword</span>
+      <input
+        class="form-input"
+        type="search"
+        formControlName="q"
+        placeholder="Job title or description"
+      />
+    </label>
+    <label class="form-field">
+      <span class="form-label">Location</span>
+      <input class="form-input" type="text" formControlName="location" placeholder="City" />
+    </label>
+    <label class="form-field">
+      <span class="form-label">Employment type</span>
+      <select class="form-input" formControlName="employmentType">
+        <option value="">Any</option>
+        @for (type of employmentTypes; track type) {
+          <option [value]="type">{{ employmentTypeLabel(type) }}</option>
+        }
+      </select>
+    </label>
+    <div class="search-actions">
+      <button type="submit" class="btn btn-primary">Search</button>
+      <button type="button" class="btn btn-secondary" (click)="clearFilters()">Clear</button>
+    </div>
+  </form>
+
+  @if (errorMessage()) {
+    <p class="alert alert-error">{{ errorMessage() }}</p>
+  }
+
+  @if (loading()) {
+    <p class="loading-text">Loading jobs…</p>
+  } @else if (jobs().length === 0 && !errorMessage()) {
+    <p class="empty-state">No open jobs match your search.</p>
+  } @else {
+    <ul class="item-list">
+      @for (job of jobs(); track job.processId) {
+        <li class="card item-card">
+          <div class="item-top">
+            <div>
+              <h2 class="item-title">{{ job.title }}</h2>
+              <p class="item-meta">
+                {{ employmentTypeLabel(job.employmentType) }}
+                @if (job.location) {
+                  · {{ job.location }}
+                }
+                · Posted {{ job.createdAt | date: 'mediumDate' }}
+              </p>
+            </div>
+            <a
+              [routerLink]="['/employee/jobs', job.processId]"
+              class="btn btn-outline btn-sm"
+            >
+              View details
+            </a>
+          </div>
+          <p class="job-description">{{ job.description }}</p>
+        </li>
+      }
+    </ul>
+
+    @if (page(); as currentPage) {
+      <div class="pagination">
+        <span>
+          Page {{ currentPage.page + 1 }} of {{ currentPage.totalPages }} ·
+          {{ currentPage.totalElements }} job(s)
+        </span>
+        <div class="pagination-actions">
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            [disabled]="currentPage.first"
+            (click)="goToPage(currentPage.page - 1)"
+          >
+            Previous
+          </button>
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            [disabled]="currentPage.last"
+            (click)="goToPage(currentPage.page + 1)"
+          >
+            Next
+          </button>
+        </div>
+      </div>
+    }
+  }
+</section>

@@ -1,0 +1,17 @@
+<header class="topbar">
+  <strong>Hiring Management · Employee</strong>
+  <nav>
+    <a routerLink="/employee/dashboard" routerLinkActive="active">Dashboard</a>
+    <a routerLink="/employee/jobs" routerLinkActive="active">Jobs</a>
+    <a routerLink="/employee/applications" routerLinkActive="active">My applications</a>
+    <a routerLink="/employee/assessments" routerLinkActive="active">Assessments</a>
+    <a routerLink="/employee/interviews" routerLinkActive="active">Interviews</a>
+    <a routerLink="/employee/offers" routerLinkActive="active">Offers</a>
+    <a routerLink="/employee/profile" routerLinkActive="active">Profile</a>
+  </nav>
+  <button type="button" (click)="logout()">Logout</button>
+</header>
+
+<main class="content">
+  <router-outlet />
+</main>

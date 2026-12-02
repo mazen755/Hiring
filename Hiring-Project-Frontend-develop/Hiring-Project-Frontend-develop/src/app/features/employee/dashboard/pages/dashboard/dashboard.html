@@ -1,0 +1,72 @@
+<section class="page">
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Welcome{{ user() ? ', ' + user()!.fullName : '' }}</h1>
+      <p class="page-subtitle">Here is a quick look at your job search.</p>
+    </div>
+    <a routerLink="/employee/jobs" class="btn btn-primary">Browse jobs</a>
+  </header>
+
+  @if (errorMessage()) {
+    <p class="alert alert-error">{{ errorMessage() }}</p>
+  }
+
+  @if (loading()) {
+    <p class="loading-text">Loading dashboard…</p>
+  } @else {
+    <div class="stat-grid">
+      <div class="card stat-card">
+        <p class="stat-label">Applications</p>
+        <p class="stat-value">{{ total() }}</p>
+      </div>
+      <div class="card stat-card">
+        <p class="stat-label">In progress</p>
+        <p class="stat-value primary">{{ active() }}</p>
+      </div>
+      <div class="card stat-card">
+        <p class="stat-label">Hired</p>
+        <p class="stat-value success">{{ hired() }}</p>
+      </div>
+      <div class="card stat-card">
+        <p class="stat-label">CV missing</p>
+        <p class="stat-value warning">{{ missingCv() }}</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Recent applications</h2>
+        <a routerLink="/employee/applications" class="link-action">View all</a>
+      </div>
+
+      @if (recent().length === 0) {
+        <p class="empty-note">
+          You have not applied for any job yet.
+          <a routerLink="/employee/jobs">Find a job</a>
+        </p>
+      } @else {
+        <ul class="recent-list">
+          @for (application of recent(); track application.id) {
+            <li class="recent-item">
+              <div>
+                <p class="recent-title">{{ application.jobTitle }}</p>
+                <p class="recent-meta">Applied {{ application.createdAt | date: 'mediumDate' }}</p>
+              </div>
+              <div class="recent-actions">
+                <span [class]="stageBadgeClass(application.currentStage)">
+                  {{ application.currentStage }}
+                </span>
+                <a
+                  [routerLink]="['/employee/applications', application.id]"
+                  class="link-action"
+                >
+                  Open
+                </a>
+              </div>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  }
+</section>
