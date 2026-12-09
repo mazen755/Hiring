@@ -1,17 +1,31 @@
 spring:
   application:
     name: demo
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
   datasource:
     driver-class-name: oracle.jdbc.OracleDriver
-    url: jdbc:oracle:thin:@//192.168.26.128:1521/FREEPDB1
+    url: jdbc:oracle:thin:@//192.168.26.129:1521/FREEPDB1
     username: HR
     password: oracle
 
 
   jpa:
+    open-in-view: false
     hibernate:
       ddl-auto: update
     show-sql: true
     properties:
       hibernate:
         format_sql: true
+
+app:
+  jwt:
+    secret: uhkbb6gRavwUoCXO3Y9q+BK2dNrxK+HwoAOwf1rZK6FPXhn+efpWPmxMegnUOyGx
+    expiration-ms: ${JWT_EXPIRATION_MS:3600000}
+    issuer: ${JWT_ISSUER:hiring-project}
+  cv:
+    storage-dir: ${CV_STORAGE_DIR:./uploads/cvs}
+    max-bytes: ${CV_MAX_BYTES:5242880}

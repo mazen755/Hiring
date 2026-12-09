@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:hiringdb;MODE=Oracle;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+
+app:
+  jwt:
+    secret: MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
+    expiration-ms: 3600000
+    issuer: hiring-project-test
+  cv:
+    storage-dir: target/test-cvs
+    max-bytes: 5242880
