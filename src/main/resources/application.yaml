@@ -7,9 +7,9 @@ spring:
       max-request-size: 6MB
   datasource:
     driver-class-name: oracle.jdbc.OracleDriver
-    url: jdbc:oracle:thin:@//192.168.26.129:1521/FREEPDB1
-    username: HR
-    password: oracle
+    url: ${ORACLE_DB_URL:jdbc:oracle:thin:@//192.168.26.130:1521/FREEPDB1}
+    username: ${ORACLE_DB_USERNAME:HR}
+    password: ${ORACLE_DB_PASSWORD:oracle}
 
 
   jpa:
@@ -23,7 +23,7 @@ spring:
 
 app:
   jwt:
-    secret: uhkbb6gRavwUoCXO3Y9q+BK2dNrxK+HwoAOwf1rZK6FPXhn+efpWPmxMegnUOyGx
+    secret: ${APP_JWT_SECRET:uhkbb6gRavwUoCXO3Y9q+BK2dNrxK+HwoAOwf1rZK6FPXhn+efpWPmxMegnUOyGx}
     expiration-ms: ${JWT_EXPIRATION_MS:3600000}
     issuer: ${JWT_ISSUER:hiring-project}
   cv:
